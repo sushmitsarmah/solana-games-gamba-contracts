@@ -6,13 +6,15 @@ A fully on-chain slots game built with Anchor on Solana.
 
 **Program ID:** `CDRGvgcPFthxYtGRuMCiZoLhPhcubvdKfMmi5VYPMC1A`
 
-**Network:** Localnet (for development/testing)
+**Network:** Testnet
 
 **Token Name:** GAMBA
 
 **Token Decimals:** 9
 
 **Token Mint:** Created dynamically during game initialization
+
+**Solana Explorer:** [View on Testnet Explorer](https://explorer.solana.com/address/CDRGvgcPFthxYtGRuMCiZoLhPhcubvdKfMmi5VYPMC1A?cluster=testnet)
 
 ## 📋 Features
 
@@ -57,18 +59,19 @@ Or build the raw program:
 cargo build-sbf
 ```
 
-### Deploy to Localnet
+### Deploy to Testnet
 
-1. Start local validator:
+1. Configure Solana CLI:
 
 ```bash
-solana-test-validator --reset
+solana config set --url testnet
 ```
 
-2. Configure Solana CLI:
+2. Ensure you have SOL for deployment (2-3 SOL needed):
 
 ```bash
-solana config set --url localhost
+solana balance
+# If needed: solana airdrop 2 (or transfer from another wallet)
 ```
 
 3. Deploy the program:
@@ -76,6 +79,8 @@ solana config set --url localhost
 ```bash
 solana program deploy target/deploy/contracts.so
 ```
+
+**Note:** The program is already deployed on testnet at `CDRGvgcPFthxYtGRuMCiZoLhPhcubvdKfMmi5VYPMC1A`
 
 ### Initialize the Game
 
@@ -161,10 +166,11 @@ Key files:
 
 ## 📝 Notes
 
-- This is a demo/educational project for localnet
+- This is a demo/educational project deployed on Solana testnet
 - The mint_gamba_tokens instruction is for testing only
-- For production, remove the mint instruction and use a proper token distribution mechanism
+- For production (mainnet), remove the mint instruction and use a proper token distribution mechanism
 - Consider adding proper access controls for production deployment
+- Frontend is configured to connect to testnet automatically
 
 ## 🐛 Troubleshooting
 
@@ -178,7 +184,10 @@ Key files:
 - **Solution**: Click the wallet button in the header and connect your wallet
 
 **Issue**: Program not found
-- **Solution**: Make sure localnet validator is running and program is deployed
+- **Solution**: Make sure your wallet is connected to testnet. In Phantom: Settings → Developer Settings → Change Network → Testnet
+
+**Issue**: No SOL for transactions
+- **Solution**: Get testnet SOL from a faucet or transfer from another wallet. Each transaction costs a small amount of SOL.
 
 ## 📄 License
 
